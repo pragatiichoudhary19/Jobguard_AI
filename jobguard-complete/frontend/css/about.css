@@ -1,0 +1,140 @@
+/* ============================================
+   about.css — About page styles
+   JobGuard AI
+============================================ */
+
+/* ── Hero ── */
+.about-hero {
+  background: linear-gradient(135deg, var(--accent) 0%, #b03408 100%);
+  padding: 100px 40px 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.about-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.06) 0%, transparent 50%);
+}
+.about-hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: #fff;
+  font-weight: 800;
+  margin-bottom: 16px;
+  position: relative;
+}
+.about-hero p {
+  color: rgba(255,255,255,0.8);
+  font-size: 18px;
+  font-weight: 300;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.7;
+  position: relative;
+}
+
+/* ── Content ── */
+.about-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 80px 40px;
+}
+
+/* ── Block ── */
+.about-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  margin-bottom: 80px;
+}
+.about-block.flip { direction: rtl; }
+.about-block.flip > * { direction: ltr; }
+
+.about-block-text h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+.about-block-text p {
+  font-size: 15px;
+  color: var(--text2);
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+.about-block-visual {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+}
+
+/* ── Stat display ── */
+.big-num {
+  font-family: 'Fraunces', serif;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.big-num.red   { color: var(--red); }
+.big-num.amber { color: var(--amber); }
+.big-label {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 4px;
+  margin-bottom: 16px;
+}
+
+/* ── Tech pills ── */
+.tech-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+}
+.tech-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.tech-pill {
+  display: inline-block;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text2);
+  transition: all 0.2s;
+  cursor: default;
+}
+.tech-pill:hover {
+  background: var(--accent-light);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── CTA ── */
+.about-cta {
+  text-align: center;
+  padding: 60px 0 20px;
+}
+.about-cta h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+.about-cta p { color: var(--muted); margin-bottom: 28px; }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .about-block { grid-template-columns: 1fr; }
+  .about-block.flip { direction: ltr; }
+  .about-content { padding: 60px 24px; }
+}

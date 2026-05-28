@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobGuard AI – Dashboard</title>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,300&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-logo" onclick="location.href='home.html'">🛡️ <span>Job</span>Guard AI</div>
+    <div class="nav-links">
+      <a class="nav-link" href="home.html">Home</a>
+      <a class="nav-link" href="analyzer.html">Analyzer</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link active" href="dashboard.html">Dashboard</a>
+    </div>
+    <a class="btn btn-primary btn-sm" href="analyzer.html">+ New Analysis</a>
+  </nav>
+
+  <div class="dash-wrap">
+
+    <!-- Header -->
+    <div class="dash-header">
+      <div>
+        <div class="dash-welcome">Welcome back, <span>Rahul</span> 👋</div>
+        <div class="dash-date">Monday, 2 March 2026 · Admin View</div>
+      </div>
+      <a class="btn btn-primary btn-sm" href="analyzer.html">+ New Analysis</a>
+    </div>
+
+    <!-- Stat Cards -->
+    <div class="dash-stats">
+      <div class="dash-stat" style="--ds-color:#c0280e">
+        <div class="dash-stat-label">Total Scans</div>
+        <div class="dash-stat-val">1,284</div>
+        <div class="dash-stat-sub">↑ 12% this week</div>
+        <div class="dash-stat-icon">🔍</div>
+      </div>
+      <div class="dash-stat" style="--ds-color:var(--red)">
+        <div class="dash-stat-label">Scams Detected</div>
+        <div class="dash-stat-val">947</div>
+        <div class="dash-stat-sub">73.7% of all scans</div>
+        <div class="dash-stat-icon">🚨</div>
+      </div>
+      <div class="dash-stat" style="--ds-color:var(--green)">
+        <div class="dash-stat-label">Safe Offers</div>
+        <div class="dash-stat-val">337</div>
+        <div class="dash-stat-sub">26.3% passed check</div>
+        <div class="dash-stat-icon">✅</div>
+      </div>
+      <div class="dash-stat" style="--ds-color:var(--amber)">
+        <div class="dash-stat-label">Reports Submitted</div>
+        <div class="dash-stat-val">218</div>
+        <div class="dash-stat-sub">↑ 8 new today</div>
+        <div class="dash-stat-icon">📢</div>
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <div class="dash-grid">
+
+      <!-- Recent Checks -->
+      <div class="dash-card">
+        <div class="dash-card-title">Recent Checks <span>View all →</span></div>
+        <div class="history-item">
+          <div class="history-icon hi-red">⚠️</div>
+          <div class="history-text">
+            <div class="history-title">"WFH Job ₹45K/month — URGENT apply now"</div>
+            <div class="history-date">Today, 2:34 PM · WhatsApp</div>
+          </div>
+          <span class="history-badge badge-high">HIGH</span>
+        </div>
+        <div class="history-item">
+          <div class="history-icon hi-amber">⚡</div>
+          <div class="history-text">
+            <div class="history-title">"Internship at TechCorp — stipend ₹20K"</div>
+            <div class="history-date">Today, 11:10 AM · Email</div>
+          </div>
+          <span class="history-badge badge-medium">MEDIUM</span>
+        </div>
+        <div class="history-item">
+          <div class="history-icon hi-green">✅</div>
+          <div class="history-text">
+            <div class="history-title">"Software Engineer at Infosys — Naukri"</div>
+            <div class="history-date">Yesterday, 6:22 PM · Portal</div>
+          </div>
+          <span class="history-badge badge-low">LOW</span>
+        </div>
+        <div class="history-item">
+          <div class="history-icon hi-red">⚠️</div>
+          <div class="history-text">
+            <div class="history-title">"Data entry job — pay ₹999 registration"</div>
+            <div class="history-date">Yesterday, 3:01 PM · Telegram</div>
+          </div>
+          <span class="history-badge badge-high">HIGH</span>
+        </div>
+        <div class="history-item">
+          <div class="history-icon hi-amber">⚡</div>
+          <div class="history-text">
+            <div class="history-title">"Marketing intern — startup Bengaluru"</div>
+            <div class="history-date">2 days ago · LinkedIn</div>
+          </div>
+          <span class="history-badge badge-medium">MEDIUM</span>
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <div class="dash-card">
+        <div class="dash-card-title">Scans This Week</div>
+        <div class="mini-chart" id="mini-chart"></div>
+        <div class="trend-alert">
+          <div class="trend-title">⚠️ Trend Alert</div>
+          <div class="trend-desc">WhatsApp job scams up 34% this week. Registration fraud is the #1 scam type.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Reports Table -->
+    <div class="dash-card">
+      <div class="dash-card-title">Community Scam Reports <span>Export CSV →</span></div>
+      <table class="report-table">
+        <thead>
+          <tr>
+            <th>Job Title / Source</th>
+            <th>Risk Level</th>
+            <th>Main Red Flag</th>
+            <th>Reported By</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>WFH job ₹45K — WhatsApp</td>
+            <td><span class="history-badge badge-high">HIGH 92%</span></td>
+            <td>Payment request</td>
+            <td>Anonymous</td>
+            <td>2 Mar 2026</td>
+          </tr>
+          <tr>
+            <td>Data entry job — Telegram</td>
+            <td><span class="history-badge badge-high">HIGH 88%</span></td>
+            <td>Registration fee</td>
+            <td>Priya M.</td>
+            <td>1 Mar 2026</td>
+          </tr>
+          <tr>
+            <td>Internship at FakeTech Inc</td>
+            <td><span class="history-badge badge-medium">MED 61%</span></td>
+            <td>Unrealistic stipend</td>
+            <td>Arjun K.</td>
+            <td>28 Feb 2026</td>
+          </tr>
+          <tr>
+            <td>Amazon packer — no experience</td>
+            <td><span class="history-badge badge-high">HIGH 79%</span></td>
+            <td>Urgency + payment</td>
+            <td>Anonymous</td>
+            <td>27 Feb 2026</td>
+          </tr>
+          <tr>
+            <td>Part-time form filling job</td>
+            <td><span class="history-badge badge-medium">MED 55%</span></td>
+            <td>Vague description</td>
+            <td>Sneha R.</td>
+            <td>26 Feb 2026</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

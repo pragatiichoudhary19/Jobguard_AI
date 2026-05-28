@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobGuard AI – Login</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/login.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,300&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body class="login-body">
+
+  <div class="login-wrapper">
+
+    <!-- Left Panel -->
+    <div class="login-left">
+      <div class="login-left-content">
+        <div class="login-brand">🛡️ JobGuard <span>AI</span></div>
+        <h2 class="login-headline">Protect yourself from job scams</h2>
+        <p class="login-subtext">
+          Thousands of students and freshers fall victim to fake job offers every year.
+          Our AI-powered system helps you stay safe before you lose money.
+        </p>
+        <div class="login-stats">
+          <div>
+            <div class="login-stat-val">2.4L+</div>
+            <div class="login-stat-lbl">Scams Detected</div>
+          </div>
+          <div>
+            <div class="login-stat-val">98.2%</div>
+            <div class="login-stat-lbl">Accuracy</div>
+          </div>
+          <div>
+            <div class="login-stat-val">50K+</div>
+            <div class="login-stat-lbl">Users Protected</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="login-right">
+      <div class="login-tabs">
+        <button class="login-tab active" onclick="switchTab('login')">Login</button>
+        <button class="login-tab" onclick="switchTab('register')">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <div id="form-login">
+        <h2 class="login-title">Welcome back</h2>
+        <p class="login-sub">Sign in to your JobGuard account</p>
+        <div class="form-group">
+          <label>Email address</label>
+          <input type="email" placeholder="you@example.com" id="login-email" value="demo@jobguard.ai" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" placeholder="••••••••" id="login-pass" value="demo123" />
+        </div>
+        <span class="forgot">Forgot password?</span>
+        <button class="btn btn-primary btn-full" onclick="doLogin()">Sign in to JobGuard →</button>
+        <div class="divider">or continue with</div>
+        <button class="social-btn">🔵 Continue with Google</button>
+        <div class="login-footer">
+          Don't have an account? <a onclick="switchTab('register')">Create one free</a>
+        </div>
+      </div>
+
+      <!-- Register Form -->
+      <div id="form-register" style="display:none">
+        <h2 class="login-title">Create account</h2>
+        <p class="login-sub">Join 50,000+ users staying safe online</p>
+        <div class="form-group">
+          <label>Full name</label>
+          <input type="text" placeholder="Rahul Sharma" />
+        </div>
+        <div class="form-group">
+          <label>Email address</label>
+          <input type="email" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" placeholder="Min. 8 characters" />
+        </div>
+        <button class="btn btn-primary btn-full" onclick="doLogin()">Create Account →</button>
+        <div class="divider">or</div>
+        <button class="social-btn">🔵 Sign up with Google</button>
+        <div class="login-footer">
+          Already have an account? <a onclick="switchTab('login')">Sign in</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/login.js"></script>
+</body>
+</html>

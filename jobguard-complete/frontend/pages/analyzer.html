@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobGuard AI – Analyzer</title>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/analyzer.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,300&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-logo" onclick="location.href='home.html'">🛡️ <span>Job</span>Guard AI</div>
+    <div class="nav-links">
+      <a class="nav-link" href="home.html">Home</a>
+      <a class="nav-link active" href="analyzer.html">Analyzer</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link" href="dashboard.html">Dashboard</a>
+    </div>
+    <a class="btn btn-primary btn-sm" href="analyzer.html">Check a Job Offer</a>
+  </nav>
+
+  <div class="analyzer-wrap">
+    <div class="analyzer-header">
+      <div class="section-eyebrow">AI Scam Analyzer</div>
+      <div class="analyzer-title">Paste any job offer. Get the truth.</div>
+      <div class="analyzer-sub">Our AI analyzes text in seconds — from WhatsApp, email, Telegram, or any job portal.</div>
+    </div>
+
+    <div class="analyzer-grid">
+
+      <!-- Input Panel -->
+      <div class="analyzer-input-box">
+        <h3>Job Offer Text</h3>
+        <p>Paste the exact message or job description below</p>
+
+        <div class="sample-btns">
+          <span class="sample-label">Try sample:</span>
+          <button class="sample-btn" onclick="loadSample('scam1')">🔴 WhatsApp Scam</button>
+          <button class="sample-btn" onclick="loadSample('scam2')">🟡 Internship Fraud</button>
+          <button class="sample-btn" onclick="loadSample('legit')">🟢 Legit Offer</button>
+        </div>
+
+        <div class="form-group">
+          <textarea id="job-text" placeholder="Paste the job offer message here...
+
+Example: 'Congratulations! You have been selected for a WFH job. Pay ₹1500 registration fee within 24 hours...'"></textarea>
+        </div>
+
+        <button class="analyze-btn" id="analyze-btn" onclick="analyzeJob()">
+          <span class="btn-text">🔍 Analyze This Job Offer</span>
+          <div class="spinner"></div>
+        </button>
+
+        <div class="tip-box">
+          <p>💡 <strong>Tip:</strong> The more text you paste, the more accurate the analysis. Include the full message for best results.</p>
+        </div>
+      </div>
+
+      <!-- Result Panel -->
+      <div class="result-box" id="result-box">
+        <div class="result-empty" id="result-empty">
+          <div class="result-empty-icon">🔍</div>
+          <p>Paste a job offer on the left and click Analyze to see results</p>
+        </div>
+        <div id="result-content" style="display:none"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="../js/analyzer.js"></script>
+</body>
+</html>
